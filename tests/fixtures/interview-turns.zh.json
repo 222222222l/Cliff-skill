@@ -1,0 +1,18 @@
+[
+  {
+    "role": "user",
+    "content": "请用 $organizational-intelligence-interview 帮我练习企业 Agent 平台岗位面试，从团队成本开始。"
+  },
+  {
+    "role": "assistant",
+    "content": "为什么五个顶尖模型做大型项目可能比一个模型更贵更差？"
+  },
+  {
+    "role": "user",
+    "content": "团队可能反复传递相同上下文，消耗更多时间和预算。"
+  },
+  {
+    "role": "assistant",
+    "content": "如何分离任务难度与协调损耗？"
+  }
+]
