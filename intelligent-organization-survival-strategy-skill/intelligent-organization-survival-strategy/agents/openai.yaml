@@ -1,0 +1,4 @@
+interface:
+  display_name: "智能组织生存战略"
+  short_description: "以可执行契约、独立评测和双模式演化构建可靠智能组织与系统"
+  default_prompt: "使用 $intelligent-organization-survival-strategy 审查项目架构，制定契约、离线与在线演化边界、评测和最小开发卡。"
