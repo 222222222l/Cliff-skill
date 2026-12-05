@@ -499,21 +499,18 @@ def human_key(record: Dict[str, Any]) -> Tuple[Optional[str], Optional[str]]:
 
 def merge_human_scores(records: List[Dict[str, Any]], human_records: List[Dict[str, Any]]) -> None:
     by_key: Dict[Tuple[Optional[str], Optional[str]], Dict[str, Any]] = {}
-    by_run: Dict[Optional[str], Dict[str, Any]] = {}
     for human in human_records:
         if not isinstance(human, dict):
             continue
         run_id = human.get("run_id")
         task_id = human.get("task_id")
-        if run_id:
-            by_run[run_id] = human
         if run_id or task_id:
             by_key[(run_id, task_id)] = human
 
     for record in records:
         match = by_key.get(human_key(record))
         if match is None and record.get("run_id"):
-            match = by_run.get(record.get("run_id"))
+            match = by_key.get((record["run_id"], None))
         if match is None:
             continue
         human = record.setdefault("human", {})
