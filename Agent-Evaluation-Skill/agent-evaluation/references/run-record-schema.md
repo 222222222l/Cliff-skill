@@ -62,7 +62,7 @@ Use JSONL for repeated runs. Each line is one run record. A JSON file may contai
 }
 ```
 
-`scripts/score_runs.py --human-scores human_scores.jsonl` merges these records into matching run records.
+`scripts/score_runs.py --human-scores human_scores.jsonl` matches both `run_id` and `task_id`. A score with only a `run_id` supplies a run-wide default when no task-specific score exists. A task-specific score never supplies the default for a different task.
 
 ## Metric Naming Rules
 
