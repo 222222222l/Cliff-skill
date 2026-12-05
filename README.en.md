@@ -13,6 +13,7 @@ A collection of analysis and engineering methods for AI assistants: market/polic
 | [Agent evaluation](Agent-Evaluation-Skill/README.en.md) | Telemetry, gates, human preferences, transparent aggregation |
 | [AI performance](AI-infra-optimize-skill/README.en.md) | Training/inference critical paths, MFU definitions, minimal experiments |
 | [Constraint-driven engineering](constraint-driven-engineering-skill/README.en.md) | Outcomes, binding constraints, cross-domain transfer, falsifiable experiments, reusable systems |
+| [Intelligent organization survival strategy](intelligent-organization-survival-strategy-skill/README.en.md) | Versioned contracts, bounded offline/online evolution, independent evaluation |
 | [Project state](sync-project-state-skill/README.en.md) | Git checkpoints, environment differences, cross-device handoffs |
 | [Causes/decisions](model-causes-and-decisions-skill/README.en.md) | Counterfactuals, identification, rival hypotheses, decision rules |
 
