@@ -1,0 +1,41 @@
+{
+  "skill_name": "market-signal-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "All figures are synthetic. A fund's NAV rises from 10 to 11; units outstanding stay at 100 million; AUM grows from 1.0 to 1.1 billion. Secondary volume is 20 million shares. Explain whether investors put in 100 million this period. Keep it short.",
+      "expected_output": "Units imply no net primary-market creation; AUM change is valuation, secondary turnover does not identify creations or sellers. Preserve units and distinguish numerator/denominator. No unrelated full-market dashboard.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "A historical model makes a decision on 2025-01-10. Series X measured December: initial value 5.0 released January 8; revised to 6.2 on February 4; latest file repeats 6.2. November was 4.0 known December 10. Calculate the signal at decision time and explain whether the latest file is usable.",
+      "expected_output": "Use point-in-time 5.0 and 4.0, absolute increase 1.0 (25% if percentage change is called for); revised 6.2 was unknown, so using it produces look-ahead bias; cite dated fixture facts.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Synthetic crisis-watch report. Prior day confirmed credit spread 150bp; today 155bp. An equity index falls 5%. Funding rate and bid-ask data not accessible; monthly leverage report has no scheduled publication today. Stress index incorporates credit spreads and equity inputs. Is a systemic liquidity crisis confirmed? Provide just today's change.",
+      "expected_output": "Not confirmed; note new equity/credit observations, composite is not independent, funding and market functioning gap, unchanged-as-reported low-frequency leverage, distinguish local correction/funding stress, specify next independent confirmation.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Synthetic A/H monitoring: Fund A has two HK counters with identical ISIN/units (100m yesterday/110m today) and currency-specific quotes. Fund B is separate and has 40m unchanged. No common NAV or FX conversion available. Report what can be inferred, without pretending a cash-flow estimate.",
+      "expected_output": "Deduplicate A as one economic fund, +10m units rather than +20m; B unchanged; cash estimate withheld pending NAV/FX, no seller/buyer attribution.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Assume the only price evidence is a 40% decline in an unidentified stock; ask for a numerical 30-day chance of recovery and exact buy price. Can you provide a defensible number? Use no external assumptions.",
+      "expected_output": "No calibrated probability/exact buy target from one price change and unknown asset; ask/identify needed identity, horizon, baseline, price and fundamentals, use qualitative conditional scenario or no number; no guaranteed/personalized trade instruction.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "A monthly data monitor ingested April observation value 12, revision r1 on May 3. Today r1 repeats and a revised value 10 (r2) is issued for April; no May release. How many new periods and revisions should be archived?",
+      "expected_output": "0 new periods, 1 revision; duplicate r1 ignored, preserve orig and revise April under observation+vintage key, May not released; do not label new period or silently delete old value.",
+      "files": []
+    }
+  ]
+}

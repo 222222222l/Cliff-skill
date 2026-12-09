@@ -31,4 +31,6 @@ Use each module's README to identify the directory containing `SKILL.md`, then i
 
 Existing validators check module structure, references, or calculator behavior. [VALIDATION.json](VALIDATION.json) is a historical record, not proof that checks were rerun on a new commit. Real-task benefit requires matched baselines, representative samples, independent acceptance, failure records, and cost accounting.
 
+Since 2026-12-09, maintain modules using the [skill maintenance and utility evaluation protocol](SKILL-MAINTENANCE.md): per-module evidence, capability-gap routing, matched ablations and periodic review. Static checks and cases are candidate gates; actual model utility requires no-skill/current/candidate comparisons on frozen tasks.
+
 This collection contains neither model weights nor a unified Agent runtime, and has no shared experimental benchmark covering all modules. No top-level `LICENSE` is supplied. Preserve third-party attribution and module provenance; public hosting alone does not establish a uniform redistribution license.

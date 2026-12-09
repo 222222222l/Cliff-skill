@@ -83,6 +83,21 @@ comparisons. Verify contemporary compatibility and capabilities before adoption.
 5. Transfer knowledge from heterogeneous robot data and embodiment studies,
    but separate simulation/game animation quality from physical control evidence.
 
+## Agent-assisted engineering evidence (reviewed 2026-12-09)
+
+| Primary source | Transferable lesson | Apply only when |
+| --- | --- | --- |
+| [SWE-Skills-Bench, arXiv:2603.15401v1](https://arxiv.org/html/2603.15401v1), 2026-03-16 | Use requirements pinned to repository commits and execution-based acceptance checks. In its evaluated set 39/49 skills produced no pass-rate gain; stale guidance sometimes hurt. | Compare no skill, current skill, and revised candidate on the same real requirements; version-specific guidance must match the actual project. This is benchmark-specific, not a prediction of repository performance. |
+| [SkillsBench, arXiv:2602.12670](https://arxiv.org/abs/2602.12670), 2026-02-13; [updated Microsoft Research report](https://www.microsoft.com/en-us/research/publication/skillsbench-benchmarking-how-well-agent-skills-work-across-diverse-tasks/) | Focused modules can improve task-level verifier results; benefits differ by domain/model/harness. | Keep the smallest material guidance and test both trigger and execution; the updated sample differs from the original preprint, so do not combine their reported numbers. |
+| [Demystifying Agent Skills, arXiv:2608.14036v1](https://arxiv.org/html/2608.14036v1), 2026-08 | Distill procedural experience into portable guidance while retaining success/failure annotations; retrieval is not proof of useful execution. | Validate transfer across the relevant model/harness and add hard-negative trigger cases; do not blindly import a public skill or a successful trace. |
+| [Google agents-cli v1.17.0 release notes](https://github.com/google/agents-cli/blob/main/RELEASE_NOTES.md), 2026-12-02 | Shorter, framework-neutral workflow guidance with separate framework-specific materials is a current engineering implementation. | Keep domain-specific mechanisms as optional reference material; verify compatibility and evaluate quality/cost before treating simplification as an improvement. Release notes are not a controlled performance experiment. |
+| [Google Research: scaling agent systems](https://www.research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/), 2026-01-28 | Architecture selection depends on task structure and coordination overhead. | Compare single-agent/deterministic baseline versus decomposable parallel candidates; do not infer benefit merely from task size or agent count. |
+
+These sources motivate test design. Re-evaluate using the user's current model,
+tools, workload, independent acceptance and total costs. License and data
+provenance must be checked before importing code or assets; no upstream code is
+bundled here.
+
 ## What not to transfer blindly
 
 - “Everything is a plugin” does not mean every high-frequency frame update

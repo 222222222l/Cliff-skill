@@ -1,6 +1,6 @@
 ---
 name: china-policy-risk-analysis
-description: Analyze Chinese government policies beyond official narratives, especially fiscal, monetary, financial, housing, pension, social security, industrial, platform, capital-market, local-government, regulatory, and macro-financial systemic-risk policies. Use when the user asks to interpret a Chinese policy, assess winners and losers, identify unfinished-policy risk, map supporting policies, infer political-economy motives, verify official data through sub-item decomposition, bias/water estimation, and cross-checks, analyze China's macro-financial pressure valves such as RMB exchange rate, property, local debt, banks, employment/income, capital controls, and stock/capital markets, or give cautious ordinary-resident risk-control and opportunity guidance.
+description: Analyze Chinese government policies, public finance, macro-financial stress, institutional incentives and consequences for ordinary residents. Use for interpreting enacted or proposed policies, implementation and funding gaps, risk-bearer mapping, China-specific official-data verification, cross-valve contagion (RMB, property, local debt, banks, employment, capital controls, markets), causal explanations or legally available risk controls. Do not activate for general news summaries, unrelated country policy or pure financial price calculations.
 ---
 
 # China Policy Risk Analysis
@@ -9,23 +9,15 @@ description: Analyze Chinese government policies beyond official narratives, esp
 
 Analyze Chinese policy from the ordinary resident's risk perspective, not from the official policy-document perspective. Treat official statements as public narrative and evidence, not as sufficient explanation.
 
-Treat the following as one candidate political-economy hierarchy, not a fixed
-ranking that determines every case. Test it against competing fiscal,
-developmental, implementation-capacity, and security explanations before
-drawing conclusions about policy motives:
-
-1. Regime continuity is the top objective; other interests can be sacrificed when perceived as necessary.
-2. Social stability is protected under that top objective.
-3. Core ruling groups, affiliated institutions, and politically connected sectors are protected or enriched where this reinforces stability and legitimacy.
-4. Ordinary residents receive benefit channels only after the first three constraints are satisfied.
+Treat political/security, fiscal/financial, principal-agent/implementation and developmental/welfare constraints as competing explanations. The regime-continuity/stability hierarchy is one conditional political-economy hypothesis, not a fixed ranking. Test it against funding, implementation, beneficiary outcomes, feasible alternatives and contradictory evidence. An observed distribution of gains and losses does not uniquely identify the policymaker's intentions.
 
 Do not drift into slogans such as "high-quality development", "financial market modernization", or "protect investors" without translating them into concrete flows of money, risk, coercion, optionality, and exit rights.
 
 ## Evidence Discipline
 
-Use current primary sources for facts that may have changed: State Council, PBOC, NDRC, MOF, CSRC, NFRA, SAFE, MOHRSS, local governments, exchanges, official Q&A, implementation rules, and market-data releases. If browsing is available and the policy is current or source-dependent, browse.
+Use current primary sources for facts that may have changed: State Council, PBOC, NDRC, MOF, CSRC, NFRA, SAFE, MOHRSS, local governments, exchanges, official Q&A, implementation rules, and market-data releases. If browsing is available and the policy is current or source-dependent, retrieve the actual dated policy, legal rank, effective date, issuing authority, geographic scope, funding/implementation rules, amendments and data release. Treat draft, announced, enacted, funded, implemented, measured and revised as distinct states. If blocked, state the specific evidence gap and narrow claims.
 
-When the analysis relies on official statistics or regulator disclosures, read references/official-data-consistency-check.md. Inspect relevant sub-items and cross-check adjacent evidence. Quantify possible statistical bias only when definitions and evidence support a defensible range; otherwise state the direction of possible bias and missing evidence without inventing numbers.
+When the central claim relies on official statistics or regulator disclosures, read `references/official-data-consistency-check.md`. For disputed releases, debt/risk-transfer accounting or monitoring revisions, read `references/policy-evidence-and-risk-transfer.md`. Inspect relevant sub-items and cross-check adjacent evidence. Quantify possible statistical bias only when definitions and evidence support a defensible range; otherwise state the direction of possible bias and missing evidence without inventing numbers.
 
 Separate:
 
@@ -34,7 +26,7 @@ Separate:
 - **Market inference**: likely effects through balance sheets, incentives, and liquidity.
 - **Resident guidance**: conservative, legal, ordinary-household actions; never imply guaranteed returns.
 
-State uncertainty when judging hidden motives or unfinished-policy risk. Give probability ranges only with a defensible basis and explicit assumptions; otherwise use qualitative confidence.
+Keep observation period, publication time, revision/vintage and denominator separate. Missing or delayed data are not zero and disagreement alone is not proof of manipulation. State uncertainty when judging hidden motives or unfinished-policy risk. Give probability ranges only with a defensible basis and explicit assumptions; otherwise use qualitative confidence.
 
 ## Words-versus-Actions Check
 
@@ -45,7 +37,7 @@ When an analysis involves an intentional actor such as a government, regulator, 
 - **Control and constraints**: whether the actor controlled the action or was constrained by law, liquidity, superior authorities, inherited commitments, or implementation capacity.
 - **Consistency**: whether words and actions agree, lag for a plausible operational reason, or materially diverge.
 
-When words and actions materially diverge, treat repeated, costly, scalable, and hard-to-reverse actions within the actor's control as its revealed preference and primary evidence. Downweight unsupported statements accordingly. Do not over-attribute one isolated or forced action: distinguish central from local actors, principals from agents, announced plans from funded execution, and pilots from broad implementation. State the inferred true stance and confidence level.
+When words and actions materially diverge, prioritize repeated, costly, scalable, hard-to-reverse actions within the actor's control as evidence of revealed preference; test alternative explanations before attributing intent. Downweight unsupported statements accordingly. Do not over-attribute one isolated or forced action: distinguish central from local actors, principals from agents, announced plans from funded execution, and pilots from broad implementation. State the inferred true stance and confidence level.
 
 ## China Macro-Financial Pressure-Valve Framework
 
@@ -61,7 +53,7 @@ Use the seven pressure valves as a connected system, not as separate topics:
 - Capital controls.
 - Stock and capital markets.
 
-For each valve, classify level, first derivative, second derivative, policy tools being used, pressure-transfer direction, final risk bearers, unfinished-policy risk, and ordinary-resident impact. Do not infer systemic collapse from one stressed valve alone; look for pressure acceleration and cross-valve contagion.
+For each valve relevant to the question, classify level, direction, acceleration only where comparable observations support it, policy tools, pressure-transfer direction, final risk bearers, unfinished-policy risk and resident impact. On a full systemic dashboard distinguish absent evidence, lagged releases and observations with no change; never label missing evidence as healthy. Do not infer systemic collapse from one stressed valve alone; look for pressure acceleration and cross-valve contagion.
 
 ## Causal Identification and Macro–Micro Coherence
 
@@ -91,8 +83,7 @@ actions, weigh the opportunity cost of excessive caution alongside tail risks.
 ## Analysis Workflow
 
 Scale coverage to the question. For narrow requests, analyze only the mechanisms,
-pressure valves, and resident roles that affect the answer. Use the full connected
-framework when systemic analysis is requested or the evidence requires it.
+pressure valves, and resident roles that affect the answer. Use a quick path for a bounded factual or legal-scope question: identify the actual text/effective scope, evidence and consequence, then stop. Use the full connected framework only for requested systemic or complex disputed analysis. Load only materially useful references; do not demand all topics or exhaustive verification for each narrow query. A recurring analysis preserves provenance and reports updates only when real new observations or revisions appear.
 
 ### 1. Identify the Policy Object
 
@@ -133,7 +124,7 @@ or exit rights and who bears risk. Do not equate these outcomes with intent.
 
 ### 4. Map Winners, Losers, and Risk Bearers
 
-Always split at least these groups when relevant:
+Select only materially affected groups from:
 
 - Central government and central regulators.
 - Local governments and financing vehicles.
@@ -193,7 +184,7 @@ After the main policy, search for linked implementation rules and adjacent polic
 - Later policies that fill missing pieces.
 - Missing rules that are necessary for success.
 
-If support policies are absent, infer likely future support packages and their side effects. Common likely supports:
+If support policies are absent, distinguish missing prerequisites from speculative future responses; state possible response scenarios and evidence that would differentiate them. Common likely supports:
 
 - Low-rate refinance, relending, swap, guarantee, or special bond funding.
 - Window guidance to banks, insurers, funds, pensions, or local governments.
@@ -205,7 +196,7 @@ If support policies are absent, infer likely future support packages and their s
 
 Frame guidance around avoiding irreversible loss before seeking upside.
 
-Always consider residents separately as:
+When relevant, distinguish the affected resident roles:
 
 - Worker: employment, wage arrears, industry exposure, need to reskill or relocate.
 - Saver: bank concentration, deposit insurance limits, rate cuts, product substitution pressure.
@@ -259,6 +250,6 @@ For macro-financial systemic-risk analysis, also include:
 
 When official data is material, also include:
 
-- **Official Data Check**: headline, most important sub-items, reliability score, possible bias/water range, reconstructed range, confirming evidence, contradicting evidence, and likely reason for discrepancy.
+- **Official Data Check**: headline, relevant sub-items and common denominator, definition/vintage, confirming and contradicting evidence, and plausible discrepancies. Report a reconstructed range or reliability score only when calibrated and supported; otherwise qualitative confidence and unknowns.
 
-When the user wants a harsher or more candid read, be frank but distinguish evidence from inference.
+For a narrow answer preserve only bottom line, dated evidence/scope, material inference or uncertainty and next verification point. For monitoring, include observation/release/revision, coverage gaps, material changes, source key and any superseding interpretation. For full reports include only requested horizons and affected resident roles. Avoid invented probabilities, predicted default dates, irreversible financial prescriptions or legal-evasion guidance. When the user wants a candid read, be direct while distinguishing evidence from inference.

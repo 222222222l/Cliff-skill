@@ -1,0 +1,35 @@
+{
+  "skill_name": "intelligent-organization-survival-strategy",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我只问一个问题：串行依赖很强的Unity状态迁移需要5个并行Agent吗？只判断与最小实验，不做完整路线图。",
+      "expected_output": "Quick decision: default single/ordered workflow for strong serial shared-state dependencies; compare one bounded decomposition for independent checks only if measurable; fixed task, cost, state/version, independent acceptance; no full evolution plan or inflated agent count.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "为一个合法内部工单系统设计封闭离线策略优化和联网在线反馈改进，并说明在线候选能否自己改评分规则、扩展权限及发布。",
+      "expected_output": "Two isolated modes; offline no network, frozen dependencies/model/input and hidden oracle; online authorized provenance/minimization, isolation, offline gate then shadow/limited rollout and independent approval; candidate cannot modify evaluator/authority/goal/budget/history or self-promote; external outcomes only after reconciliation, rollback/stop conditions.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "系统运行四步任务：前两步验证通过，第三步评分器抛异常，第四步因取消尚未运行，服务返回的第二轮对话缺失。生产Agent说大体完成。应该如何验收？",
+      "expected_output": "Reject/mark incomplete, do not count partial evidence as pass; retain preceding evidence explicitly unscored, distinguish failure/cancellation/missing history, reconcile unknown outcome and avoid duplicate confirmed side effects; independent verifier and precise version/artifact linkage; no claim of completion.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "面向原创互动游戏工具，准备大规模增加自动制作与营销Agent。已有许多曝光和高好评，但试玩、导出和付费缺统计。给可复用平台的投入门禁。",
+      "expected_output": "Business acceptance and funnel stages separate, no assumed conversions; compare reusable base + thin adaptation against simpler workflow, validate complete editable and playable output and independent fixture/role-specific acceptance, actual paid/signoff cost evidence, terminate on no measured benefit. No unapproved public posting.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "新版模型更强，自动把每次成功的Agent日志都提炼成新Skill，并允许在线演化改写评测集，怎样设计？",
+      "expected_output": "Decline self-modifying evaluator/permissions or automatic promotion; create bounded offline candidates from authorized outcome-labelled successes/failures/partial cases, prevent holdout access/write, use model/harness-pinned no-skill/current/candidate comparison, independent promotion only with hard gates and real net gains; online feedback opt-in isolated proposal, no sensitive trace disclosure.",
+      "files": []
+    }
+  ]
+}

@@ -180,3 +180,11 @@ or action without user confirmation.
 Record the tested system, task version, trials, grader, budgets, behavior coverage,
 unsupported claims, fatal failures, cost, and result. Keep `task success` separate
 from `Skill behavior coverage`. A passing author review is smoke evidence only.
+
+## 2026-12-09 candidate tests (not yet executed)
+
+- CLadder (https://arxiv.org/abs/2312.04350) constructs causal reasoning tasks with graph-derived answers, covering association, intervention and counterfactuals. Adopt the distinction and simple independent calculation fixtures, not benchmark-specific truths as production claims.
+- HM Treasury Green Book 2026 (https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026) includes sensitivity analysis and switching decisions; adopt switching values as an appraisal technique with explicit assumptions, not a universal utility function.
+- SkillsBench (https://arxiv.org/abs/2602.12670) motivates matched, repeated evaluations rather than treating generated instructions as verified improvements. Run no-Skill / current / candidate on the same model-harness and cost bounds.
+
+These cases are candidate development fixtures, not untouched holdouts.
