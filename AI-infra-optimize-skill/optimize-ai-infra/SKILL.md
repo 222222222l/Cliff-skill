@@ -1,198 +1,32 @@
 ---
 name: optimize-ai-infra
-description: Diagnose end-to-end training, inference, and local AI service bottlenecks and prescribe evidence-based system optimization strategies. Use proactively when either a user reports slowness, latency, low throughput, OOM or abnormal VRAM, poor GPU utilization, low training MFU, scaling loss, or kernel concerns, or an agent itself observes these signals while autonomously training, fine-tuning, benchmarking, serving, deploying, or running inference—even when the user did not mention performance or invoke this skill. Cover host/data, launch/transfer, framework graph, memory/compute kernels, communication, scheduler/queue, KV cache, allocator, storage, numerical quality, mature open-source solutions, and justified Triton/TileLang/CUDA work. Route outputs for non-technical users, professional developers, and infra-capable AI agents, and separate advice from execution-plan-only requests.
+description: Diagnose end-to-end training, inference and AI serving performance, MFU, GPU utilization, memory/OOM, low throughput, tail latency, communication, local model/backend compatibility and kernel bottlenecks. Use proactively when a user reports these problems or an agent itself observes material sustained degradation during authorized work. Skip one-off warm-up effects, simple framework definitions and routine successful runs.
 ---
 
 # Optimize AI Infra
 
-## Contents
+## Choose the path
 
-1. Operating contract
-2. Proactive invocation during autonomous work
-3. Request routing
-4. Reference routing
-5. Diagnosis workflow
-6. Routed response contracts
-7. Common failure modes
+- **Local-model feasibility or backend comparison**: use [local-inference-and-serving.md](references/local-inference-and-serving.md) for memory budgeting, hardware/backend compatibility, representative prompt lengths and quality/performance verification.
+- **Training throughput, scaling and MFU**: use [training-mfu-playbook.md](references/training-mfu-playbook.md) for useful work, precision-matched dense peak, continuous full-step timing, rank skew, numerical and recovery gates.
+- **Measured investigation of unexplained degradation**: use [diagnostic-framework.md](references/diagnostic-framework.md); consult [profiling-playbooks.md](references/profiling-playbooks.md) only for the necessary trace/measurements and [expert-guidance.md](references/expert-guidance.md) for low-level decisions.
+- **Non-technical advice**: prefer a plain-language classification and reversible mature runtime/configuration options; read [novice-guidance.md](references/novice-guidance.md) when needed.
+- **Agent/implementation handoff**: use [agent-execution-contract.md](references/agent-execution-contract.md) for the plan schema and evidence gates.
 
-## Operating contract
+Diagnose in proportion to the user-visible issue. Don't load every reference or run all profilers. If an autonomous run shows a sustained regression, OOM/capacity threat, repeated stalls or materially abnormal costs, capture evidence. A nonblocking incident can remain a recorded recommendation; preserve artifacts and stop risky iteration when stability, cost or task completion is threatened. Keep the parent task and authorized scope. Advice and plan-only work are read-only; repair only within actual user authorization.
 
-Diagnose before prescribing. Optimize the end-to-end objective, not an isolated metric.
+## Minimal diagnostic workflow
 
-- Separate **observed facts**, **inferences**, and **unknowns**.
-- Compare against a stable baseline with warm-up, synchronization, representative shapes, and latency percentiles where relevant.
-- Never claim a speedup, memory reduction, or numerical equivalence without measurement.
-- Preserve model semantics, quality, precision, security, and availability unless the user explicitly accepts a tradeoff.
-- Prefer reversible, mature, system-level improvements before custom kernels.
-- Treat `nvidia-smi` utilization as a symptom, not a bottleneck diagnosis.
-- Respect the user's requested scope. Do not expand from diagnosis or planning into implementation.
+1. **Define target and feasible evidence.** Identify hardware/driver/CUDA/runtime/library/model revisions, relevant batch/shape/context and concurrency, quality target, and the user-visible measure. Training: useful tokens/s, samples/s, time-to-quality, step time or MFU. Inference: prefill/decode separately, end-to-end latency, TTFT, TPOT/ITL, p50/p95/p99 as sample counts allow, goodput meeting quality/SLO, memory and cost per accepted request. Ask only for indispensable missing facts. Never misrepresent lack of accelerator or restricted environment as a benchmark.
+2. **Measure the narrowest supported loss.** Use predeclared representative inputs, compare identical workload and numerical constraints, distinguish cold/JIT and warmed runs, retain slow runs, align GPU time and host wall time. Distinguish (a) queue/batch/KV/allocator/capacity; (b) host/Python/data/tokenization/storage/HtoD; (c) graph breaks/launch/synchronization; (d) kernel/operator memory or compute limits; (e) communication and slow ranks. Read existing logs/traces first. Low nvidia-smi utilization, reserved memory, or a large allocation alone cannot establish root cause.
+3. **Verify a small decision hypothesis.** Choose the cheapest controlled experiment likely to discriminate it, state expected observation and counterevidence. For an implementation claim compare matched repeats and validate at the artifact level. Use the minimum profiler appropriate to the evidence; avoid profiler-assisted timing as production throughput and use kernel-specific profiling only after finding a critical-path candidate. Distinguish CPU launch gaps, GPU execution, collective arrival skew and overlap; do not sum durations into wall time.
+4. **Rank changes by realized end-to-end value.** Eliminate correctness issues, redundant transfers/sync, leaks and pathological settings first. Verify current mature compiler, runtime, serving engine or fused library compatibility, license, hardware and quality before recommending a version. Then tune batching, concurrency, sequence distributions, cache/precision and overlap; only restructure operators or custom kernels if a stable material bottleneck remains. For an exclusive critical-path share p and local speedup s, run `python scripts/estimate_impact.py --share <0..1> --speedup <>=1>` to estimate 1/((1-p)+p/s). This is a conditional ceiling, not proof and not valid if p is double-counted overlap.
+5. **Verify proportionately and stop.** Define pass/fail on genuine workload, endpoints and quality before changes. Measured adoption requires representative throughput/latency, allocated/reserved & non-framework memory, numerical/quality, long-tail and recovery gates where relevant, cost and rollback. Small read-only advice does not require a full stress suite; high-risk config and precision/attention changes do. Reject if failure/quality worsens or end-to-end loses despite improved microbenchmark. Continue only while the next hypothesis has material expected value.
 
-## Invoke proactively during autonomous work
+## Response contract
 
-Activate this skill without waiting for the user to name it when an autonomous training, fine-tuning, inference, serving, benchmark, deployment, or agent workload reveals a material performance signal.
+Return the likely layer, observed evidence and unknowns, ranked next measurements and changes, estimated vs measured improvement clearly separated, compatibility/quality tradeoffs, stop and rollback conditions. If tools are unavailable, mark experiment as planned and provide the exact minimal fixture or measurements required rather than fabricating a result. Do not request unrelated data or make external/production changes without authority.
 
-Strong activation signals include:
+For accepted optimizations report versions, input distribution, warm/cold window, repeated baseline/candidate outcomes including failures, scope of quality acceptance, actual accepted throughput and costs. For training, never use nominal/padded/dummy work, frozen-encoder FLOPs or incompatible sparse/precision peaks to inflate MFU; for inference, never equate advertised context, quantized weights alone or a single short completion with a feasible target context, full service quality or sustained goodput.
 
-- repeated or sustained deviation from an existing latency, throughput, step-time, memory, scaling, or cost baseline;
-- OOM, near-OOM, unexplained memory growth, cache eviction/preemption, allocator pressure, or capacity risk;
-- accelerator idle gaps while work is pending, host/data starvation, accidental synchronization, or transfer stalls;
-- concurrency or device-count increases that collapse p95/p99 latency, throughput, or scaling efficiency;
-- repeated graph breaks, recompilation, dynamic-shape churn, excessive short kernels, or material launch gaps;
-- exposed communication, load imbalance, checkpoint/storage stalls, or a bottleneck that threatens completion of the parent task.
-
-Do not activate solely because of one cold-start sample, expected warm-up/compilation, a brief utilization fluctuation, or a low `nvidia-smi` number without a user-visible or task-visible regression.
-
-When activating proactively:
-
-1. Tell the user briefly that a performance signal was observed and that this skill is being applied.
-2. Preserve the parent task and its authorization boundary. Do not silently broaden into optimization work.
-3. Capture or propose the smallest bounded evidence needed to classify the bottleneck.
-4. If the issue is non-blocking, record the finding and continue the parent task when safe.
-5. If it threatens cost, stability, memory safety, or task completion, pause the risky iteration, preserve artifacts, and diagnose. Repair within the parent task's authorization; request only missing authority for consequential additional actions.
-6. Use advice mode for incidental findings, execution-plan mode for an explicitly requested plan, and execution mode for authorized fixes. Proactive discovery alone does not expand scope.
-
-## Route the request on two independent dimensions
-
-### 1. Determine intent
-
-- **Advice mode**: The user asks what is wrong, what to learn, what to choose, or what optimizations to consider. Explain and recommend; do not mutate the project.
-- **Execution-plan mode**: The user explicitly asks for analysis, a plan only, or a handoff for someone else. Inspect evidence read-only and deliver the requested plan; do not perform planned mutations.
-- **Execution mode**: The user asks to directly optimize or fix performance, or the parent task already authorizes the needed repair. Diagnose, implement the smallest justified change, and verify quality and end-to-end performance. Reuse existing authorization; obey host permission gates and ask only for additional consequential actions outside that scope.
-
-If intent is ambiguous, default to advice mode.
-
-### 2. Determine audience
-
-- **Non-technical**: The user lacks profiler vocabulary, gives only experiential symptoms, or requests a simple explanation. Start with a plain-language explanation, then recommend mature open-source paths with low operational risk.
-- **Professional developer**: The user supplies code, shapes, framework details, profiler output, or asks for technical tradeoffs. Give detailed layered diagnosis, experiments, metrics, and implementation candidates.
-- **Infra Agent**: The output will be consumed by an advanced AI model or automation agent, or the user explicitly requests an LLM-friendly handoff. Use a strict, evidence-gated plan contract.
-
-Infer the audience from evidence instead of asking for a self-rating. When uncertain, give a short plain-language summary followed by a clearly labeled technical appendix.
-
-## Load only the references needed
-
-Always read [diagnostic-framework.md](references/diagnostic-framework.md) before diagnosing.
-
-- For non-technical users, also read [novice-guidance.md](references/novice-guidance.md).
-- For professional developers or low-level optimization, also read [expert-guidance.md](references/expert-guidance.md).
-- For training MFU, useful-FLOP accounting, gradient-accumulation/batch search, or multi-rank training throughput, also read [training-mfu-playbook.md](references/training-mfu-playbook.md) before prescribing or changing settings.
-- For Infra Agent handoffs or execution-plan mode, also read [agent-execution-contract.md](references/agent-execution-contract.md).
-- When concrete profiling commands or evidence capture are needed, read [profiling-playbooks.md](references/profiling-playbooks.md).
-
-## Run the diagnosis workflow
-
-### 1. Define the user-visible objective
-
-Translate “slow” or “uses too much memory” into one or more measurable objectives:
-
-- Training: step time, actual samples/s or useful tokens/s, training MFU with an explicit FLOP/peak convention, time-to-quality, scaling efficiency, peak allocated memory, or cost per trained token.
-- Offline inference: latency, tokens/s, peak memory, energy/cost per sample, or cold-start time.
-- Online service: request rate, queue time, TTFT, ITL/TPOT, p50/p95/p99 latency, output tokens/s, concurrency, error rate, or cost per request.
-
-Record workload, hardware, software versions, shapes or sequence lengths, dtype/quantization, batch/concurrency, and quality constraints when available. Ask only for missing information that changes the next decision; otherwise state assumptions and continue.
-
-### 2. Establish the evidence boundary
-
-For a local project or service, inspect read-only when tools are available:
-
-- entrypoints and benchmark scripts;
-- model/runtime/serving configuration;
-- dependency and hardware assumptions;
-- batching, caching, precision, compilation, distributed, and data-loading settings;
-- existing profiler traces, logs, tests, and quality gates.
-
-Do not infer current runtime behavior from configuration alone. Mark unmeasured claims as hypotheses.
-
-### 3. Decompose the system before descending to kernels
-
-Classify the dominant loss into the narrowest supported layer:
-
-1. workload or algorithm;
-2. request queue, scheduler, batching, or service overhead;
-3. CPU/Python/data/tokenization/storage;
-4. transfer, synchronization, launch, graph breaks, or compilation churn;
-5. framework graph/operator composition and temporary tensors;
-6. GPU kernel memory, compute, latency, dependency, or resource limits;
-7. multi-device communication or load imbalance;
-8. capacity, allocator fragmentation, KV cache, activations, optimizer state, or workspace.
-
-Do not use Nsight Compute before a system or framework trace identifies an important kernel.
-
-### 4. Rank falsifiable hypotheses
-
-For each candidate, state:
-
-- evidence for and against;
-- the minimum experiment that can accept or reject it;
-- expected observation if true;
-- cost and risk of the experiment;
-- plausible end-to-end impact.
-
-Prefer one-variable-at-a-time experiments. Distinguish cold start, warm steady state, throughput saturation, and tail latency. For MFU, compare only compatible model/data/precision/peak conventions, fix actual useful-work targets, predeclare complete consecutive windows, retain all slow steps, and use unprofiled full-pipeline wall time for performance claims.
-
-### 5. Select the lowest sufficient optimization layer
-
-Use this order unless evidence justifies skipping a layer:
-
-1. eliminate correctness bugs, accidental copies, synchronization, leaks, and pathological configuration;
-2. use a mature runtime, serving engine, fused library, compiler, or distributed strategy;
-3. tune batching, concurrency, shapes, caching, precision, data movement, and overlap;
-4. restructure the graph or fuse operators;
-5. write or tune a custom kernel only when a stable, material bottleneck remains.
-
-For mature-solution selection, verify current hardware, framework, model, license, numerical, and maintenance compatibility. Do not recommend a tool merely because it is popular.
-
-### 6. Quantify value before low-level work
-
-Use Amdahl's law for a candidate occupying fraction `p` of end-to-end time and local speedup `s`:
-
-`total_speedup = 1 / ((1 - p) + p / s)`
-
-Run `scripts/estimate_impact.py --share <0..1> --speedup <>=1>` when numeric inputs exist. Treat its result as an upper-bound estimate, not a benchmark.
-
-Only recommend a custom kernel when the candidate is frequent, stable, material to the end-to-end objective, has demonstrated headroom, and has acceptable correctness and maintenance costs. Compare equivalent semantics against eager, compiled, and mature-library baselines.
-
-### 7. Define verification and stop conditions
-
-Require, in proportion to risk:
-
-- correctness and numerical stress tests;
-- representative shape/dtype/batch/concurrency sweeps;
-- warm and cold measurements;
-- p50/p95/p99 or variance, not a single fastest run;
-- peak allocated and reserved memory where relevant;
-- end-to-end improvement, not only microbenchmark improvement;
-- regression, rollback, and quality gates.
-
-Stop when the objective passes, the next change has poor expected value, a quality or safety gate fails, or evidence shows the bottleneck moved outside scope.
-
-## Produce the routed response
-
-### Advice mode
-
-Return:
-
-1. diagnosis confidence and evidence boundary;
-2. likely bottleneck layer in audience-appropriate language;
-3. ranked recommendations with expected benefit, risk, and prerequisites;
-4. the next minimum measurement;
-5. what not to optimize yet.
-
-For non-technical users, put the plain-language explanation first and prefer mature open-source solutions. For professionals, include metrics, experimental design, baselines, numerical constraints, and kernel-level options where justified.
-
-### Execution-plan mode
-
-For an explicit handoff or plan-only request, return analysis and the plan schema in [agent-execution-contract.md](references/agent-execution-contract.md). For authorized execution, carry out the applicable phases and report observed results, artifacts, acceptance gates, rollback, and unresolved constraints. Make every action traceable to a hypothesis.
-
-## Avoid common failure modes
-
-- Do not equate low GPU utilization with a slow kernel.
-- Do not optimize the largest allocation without distinguishing active tensors, reserved allocator memory, workspace, and non-framework allocations.
-- Do not compare fused and unfused implementations with different semantics.
-- Do not hide precision or quality loss inside a performance recommendation.
-- Do not recommend CUDA/Triton merely because the workload uses a GPU.
-- Do not tune one favorable shape while ignoring the production distribution.
-- Do not list every possible optimization. Rank a small set by evidence and expected end-to-end value.
-- Do not use nominal batch, requested tokens, padded/dummy work, frozen-encoder FLOPs, or the wrong dense/sparse/precision peak to inflate training MFU.
-- Do not sum ranks' NCCL wait or CPU/CUDA scope durations as additive wall time; inspect straggler arrival skew and overlapping work.
-- Do not turn a local kernel or fresh-only short benchmark into a production MFU, long-run memory, convergence, or resume claim.
+Run the package's structural check after modifying resources: `python scripts/validate_skill.py .`. A structural pass is not measured runtime performance.
