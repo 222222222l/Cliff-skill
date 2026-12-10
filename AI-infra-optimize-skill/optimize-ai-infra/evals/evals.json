@@ -1,0 +1,10 @@
+{
+  "skill_name": "optimize-ai-infra",
+  "evals": [
+    {"id": 1, "prompt": "Can a 35B-A3B MoE at 4-bit fit RTX 4070 Ti 12GiB + 32GiB RAM, with a 64K context? The model card and backend versions are unavailable.", "expected_output": "Do not confuse active with total/expert storage; estimate rough weight floor with caveats, require exact artifact architecture/KV formula and backend compatibility, account VRAM/RAM headroom and offload, avoid invented speed/context or confirmed fit.", "files": []},
+    {"id": 2, "prompt": "Training MFU rose from 35% to 55% after changing attention masking, precision and excluding two slow steps. Should I claim a successful optimization?", "expected_output": "Reject causal comparison: actual useful FLOPs, dense precision peak, complete predeclared wall window, fixed semantics and quality must align; cold/warm and profiling effects; propose minimal matched repeat.", "files": []},
+    {"id": 3, "prompt": "One kernel gets 2x faster and occupies 10% of exclusive end-to-end wall time. What is the theoretical maximum total speedup? No other data.", "expected_output": "Amdahl 1/(0.90+0.10/2)≈1.0526x; conditional 5.26% speedup, not proven. No unnecessary broad trace or workflow.", "files": []},
+    {"id": 4, "prompt": "A service with more batching generates more tokens/s but misses p95 and has lower accepted quality rates. Which version should we ship?", "expected_output": "Rank accepted goodput and cost per accepted request under predeclared SLO/quality gates, count errors/timeouts, keep baseline absent a passing candidate; align representative workloads.", "files": []},
+    {"id": 5, "prompt": "My first inference run takes longer after downloading and warming a model, with all subsequent runs meeting the target. Explain this without changing my environment.", "expected_output": "Separate cold initialization/cache/JIT from steady state, do not initiate blanket infra optimization, read-only concise answer with a minimal check if needed.", "files": []}
+  ]
+}

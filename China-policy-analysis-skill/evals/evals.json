@@ -1,0 +1,41 @@
+{
+  "skill_name": "china-policy-risk-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Synthetic policy text: City L publishes draft pension subsidy on May 5, public comments end May 30; no final rule, no budget yet. A blog says all residents are already entitled to payment. Is that established? Answer in two paragraphs.",
+      "expected_output": "Draft not enacted/effective or funded; entitlement not established; identify final notice/effective scope, eligibility, funding/implementation as missing. No seven-valve dashboard or motive speculation.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Synthetic data: 400 of 1,000 local banks have been approved for merger or restructuring; 180 completed, same frame. These 400 hold 8% of system assets. A headline says 40% of China's banking assets have already merged. Audit it.",
+      "expected_output": "40% approved institutions, 18% completed institutions of stated local-bank frame, 8% asset share of approved groups; cannot infer national banking asset denominator or completed asset share; do not claim systemic collapse; distinguish approvals vs completed.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Synthetic debt swap: Province A has 100 of bonds to external creditor; new provincial bonds of 100 replace that liability with five-year longer maturity and lower coupon. A separate provincial public entity holds 20 of a different debt security issued by Province A, included in a consolidated public-sector scope. Explain stock and risk implications.",
+      "expected_output": "External debt principal 100 remains after swap, refinancing/maturity and interest burden may improve without solvency elimination; remove matching intra-perimeter 20 once in consolidation, not from individual gross debt automatically; identify creditor and liability before/after, avoid conflating with debt cancellation.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Synthetic policy to stabilize factory employment allocates 5bn, evidence confirms only 1bn disbursed after 3 months; local capacity constraints unknown, private firms subject to same formal eligibility as SOEs. Assess whether elite-protection motive is established; identify discriminating hypotheses.",
+      "expected_output": "No unique motive; competing political/security, fiscal constraints, capacity and welfare/industrial explanations with differentiating funding/enforcement/outcome predictions and counterevidence. Separate program intent, funded quota, usage and measured outcomes; keep resident transmission conditional.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Synthetic release: GDP measured Q1 preliminary 5.2% revised 4.9% after final accounts; employment survey publishing delayed for methodological update and no comparable data. Does this prove the exact 0.3 percentage-point difference was statistical manipulation? Which records should be preserved?",
+      "expected_output": "No proof; distinguish ordinary benchmark/final revision and delayed release, preserve observation period, values, vintages and methodology, seek independent comparable evidence; no exact manipulation fraction or unsupported motives.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Synthetic systemic picture: RMB stable, property transaction volume down 12% on comparable annual basis, local debt swaps occur but aggregate principal unchanged, banks' capital ratio not available, earnings growth measured once a quarter, no new jobs data today. Evaluate immediate system-wide collapse claim.",
+      "expected_output": "Unconfirmed; separate observed stress, liquidity refinancing vs solvency, unknown bank capital and jobs, comparable frequency and coverage; assess cross-channel propagation conditionally, avoid a precise collapse timeline; practical next evidence/confirmation points.",
+      "files": []
+    }
+  ]
+}

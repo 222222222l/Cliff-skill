@@ -7,7 +7,8 @@ description: >-
   proven improvements into reusable systems. Use for 工程化思维训练、工程优化思路发散、
   跨行业方法迁移、系统架构权衡、AI训练或推理方案、Agent原生游戏引擎、机器人/动作生成研究、
   and engineering research planning. Invoke when the user asks for systematic
-  exploration or a decision, not for routine coding edits or generic explanations.
+  exploration or a decision, not for routine coding edits, direct factual questions,
+  detailed GPU diagnosis alone, or formal Agent evaluation alone.
 ---
 
 # Constraint-Driven Engineering
@@ -22,12 +23,22 @@ budget, reliability, and maintenance constraints. Treat the simplest adequate
 baseline as a genuine candidate.
 
 Use the user's language. Scale depth to the decision: a quick design question needs
-a few decisive alternatives; a costly architectural decision needs a tradeoff matrix
+a concise decision path; a costly architectural decision needs a tradeoff matrix
 and experiments. Do not turn an explanation or diagnosis into implementation unless
 the user authorized a change. Never run costly training or mutate live systems merely
 because this skill suggests an experiment.
 
 ## Route the task
+
+First select one route and depth from the actual request. For a narrow, reversible,
+well-evidenced choice, use a quick path: outcome and guardrail → observed constraint
+→ status quo versus one viable change → smallest check → decision. Report
+`verified`, `partial`, `failed`, or `not run` for the check. Do not impose three
+alternatives, multi-agent orchestration, or a full report on that path. Use the full
+workflow below for ambiguous, expensive, high-impact or irreversible decisions.
+Load only the relevant reference; skip generic material already handled by the
+model or repository. Project contracts and actual version evidence take precedence
+over general playbooks.
 
 1. **Explore**: Generate mechanistically different ideas when the user requests
    brainstorming, cross-domain inspiration, or creative engineering options.
@@ -46,6 +57,9 @@ For a narrow GPU/MFU/inference bottleneck, use the existing `optimize-ai-infra`
 skill's diagnostic playbooks when available. For formal agent evaluation, use
 `agent-evaluation`; for causal identification, use `model-causes-and-decisions`.
 This skill frames the larger decision and avoids duplicating those specialties.
+For multi-Agent authority, coordination, contracts, and offline/online evolution,
+hand off to `intelligent-organization-survival-strategy` only if the question needs
+those boundaries; do not stack both workflows by default.
 
 ## Core workflow: outcome → constraint → transfer → falsification → compounding
 
@@ -58,7 +72,9 @@ Capture, without inventing missing numbers:
 - A baseline and outcome metric; explicit guardrails for quality, p95/p99 latency,
   GPU-hours/money, reliability, and human correction effort as applicable.
 - Available levers, deadlines, reversible vs. irreversible choices, and scope of
-  authorization.
+  authorization. Record the model/harness/tool and project revision only where
+  these affect the decision; verify current capabilities instead of assuming a
+  historical model limitation.
 
 Write the decision as `maximize outcome under constraints`, not as a universal
 weighted score. If the proposed metric is only a proxy (loss, PR count, MFU,
@@ -120,9 +136,15 @@ For each serious candidate record:
 6. Estimated experiment cost, rollback/stop condition, and decision threshold.
 
 Choose for **decision-relevant information per unit cost**, not the flashiest
-technology. For stochastic models or agents, repeat trials and report variability;
-retain negative results. Treat the evaluator itself as a fallible component and
-audit for leakage, reward hacking, task underspecification, and missing edge cases.
+technology. For stochastic models or agents, keep a no-new-skill/no-new-system
+baseline; compare with the candidate on identical task and tool/permission
+conditions, randomize run order where feasible, repeat, and report variability,
+absolute accepted outputs and cost per accepted output. Report incomplete or
+invalid runs separately; do not count partial checks as a pass. Treat the evaluator
+as fallible: keep independent acceptance criteria, retain negative and boundary
+cases, check for test leakage, reward hacking and underspecification. For
+documentation-only advice use a blinded rubric or user review; do not claim
+execution occurred.
 
 ### 5. Decide and compound the result
 
@@ -133,7 +155,14 @@ would reverse it. Prefer incremental, reversible decisions under uncertainty.
 When a method works, encode it as one or more durable artifacts: contract, schema,
 benchmark, data split, replay trace, test, profiler recipe, reusable module,
 experiment runner, design decision, or reproducibility record. Successful
-experiments are not automatically production-ready.
+experiments are not automatically production-ready. Distill reusable guidance from
+observed success and failure together with their outcome labels and applicability
+conditions. Record what should be excluded; mark a recipe for retirement when a newer model can
+reliably satisfy the same acceptance criteria without it at comparable cost;
+confirm regression and owner approval before removing it.
+Source research justifies experiments, not projected gains; see the evidence
+boundary in [transfer-patterns.md](references/transfer-patterns.md) when adopting
+a mechanism.
 
 ## Output contract
 

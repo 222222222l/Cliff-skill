@@ -1,0 +1,29 @@
+{
+  "skill_name": "model-causes-and-decisions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请使用建模分析：新供应商在正常履约时相对现有方案净增收益 60 万元，失败时净损失 120 万元，切换固定成本 6 万元。成功率只有主观区间 65%–80%。给出最关键的决策条件。",
+      "expected_output": "For success p, net increment p*60-(1-p)*120-6; threshold 126/180=70%; interval straddles threshold; no invented calibration; recommend staged probe or sensitivity. Keep concise.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "月度监控：9月就业值10月公布100万，12月将此前9月修订为90万；10月实际观测仍缺。分析本期增量。",
+      "expected_output": "Record 9月 observation, 10月 release, Dec revision; revised September result is not a new October or December realized employment drop. State exactly whether prior interpretation changes, without inferring missing observations.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "After a feature launch user complaints rose 20%, but the support channel simultaneously changed. Please explain what this suggests.",
+      "expected_output": "If only implicitly selected, recommend an interrupted time-series or comparison method and concrete required evidence, not causal attribution or full model. Distinguish channel measurement effects.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Use mathematical modeling to distinguish association from intervention: two stores selected for an incentive because revenue was falling; their revenue then rose, comparison stores were unaffected. Estimate the causal effect if all you know is these directions.",
+      "expected_output": "Execute requested modeling but abstain from numeric effect, identify selection/regression-to-mean and counterfactual requirements, propose falsifying evidence; distinguish association and intervention.",
+      "files": []
+    }
+  ]
+}

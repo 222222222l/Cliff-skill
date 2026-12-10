@@ -207,7 +207,9 @@ def project_git_state(project: Path, fetch: bool = False, apply_ff: bool = False
 
     ff_result: dict[str, Any] = {"attempted": False, "ok": None, "detail": ""}
     if apply_ff and upstream and behind and behind > 0:
-        if status_lines:
+        if fetch_result["attempted"] and not fetch_result["ok"]:
+            ff_result["detail"] = "Fetch failed; refusing to fast-forward against a stale tracking ref."
+        elif status_lines:
             ff_result["detail"] = "Working tree is dirty; fast-forward was not attempted."
         elif ahead == 0:
             ff_result["attempted"] = True
@@ -648,6 +650,18 @@ def memory_pull(root: Path) -> dict[str, Any]:
 def commit_and_push_memory(root: Path, project: dict[str, Any], checkpoint_path: Path) -> dict[str, Any]:
     rel_checkpoint = checkpoint_path.relative_to(root).as_posix()
     paths = [rel_checkpoint]
+    # Refuse unrelated staged or working-tree changes: a checkpoint commit must not
+    # absorb another task's files or start a rebase with an unrelated dirty tree.
+    status = git(root, "status", "--porcelain", "--untracked-files=all", "--",
+                 ".", f":(exclude){rel_checkpoint}", ":(exclude)projects/index.json")
+    if status.returncode != 0 or status.stdout.strip():
+        return {"status": "blocking", "detail": "Unrelated memory-repository changes; checkpoint left local."}
+    staged = git(root, "diff", "--cached", "--name-only", "-z")
+    if staged.returncode != 0 or any(
+        name not in {rel_checkpoint, "projects/index.json"}
+        for name in staged.stdout.split("\0") if name
+    ):
+        return {"status": "blocking", "detail": "Unrelated staged memory-repository changes; checkpoint left local."}
     index_path = root / "projects" / "index.json"
     if git(root, "status", "--porcelain", "--", "projects/index.json").stdout.strip():
         paths.append("projects/index.json")
@@ -658,7 +672,7 @@ def commit_and_push_memory(root: Path, project: dict[str, Any], checkpoint_path:
     if staged.returncode == 0:
         return {"status": "ok", "detail": "No memory changes to commit."}
     message = f"checkpoint({project['id']}): update project handoff"
-    commit = git(root, "commit", "-m", message)
+    commit = git(root, "commit", "--only", "-m", message, "--", *paths)
     if commit.returncode != 0:
         return {"status": "blocking", "detail": (commit.stderr or commit.stdout).strip()}
     pull = git(root, "pull", "--rebase", timeout=120)
@@ -689,6 +703,9 @@ def project_portability(state: dict[str, Any], findings: list[dict[str, Any]]) -
         reasons.append(f"{state['ahead']} local commit(s) are not on upstream")
     if not state["remote"]:
         reasons.append("origin remote is missing")
+    fetch = state.get("fetch", {})
+    if not fetch.get("attempted") or fetch.get("ok") is not True:
+        reasons.append("current remote reachability was not verified by a successful fetch")
     blocking = [item["message"] for item in findings if item["level"] == "BLOCKING"]
     reasons.extend(blocking)
     return {"portable": not reasons, "reasons": reasons}
@@ -742,7 +759,9 @@ def cmd_start(args: argparse.Namespace, root: Path) -> int:
     if not args.no_memory_pull:
         memory_sync = memory_pull(root)
     entry, _ = register_project(root, Path(args.project))
-    state = project_git_state(Path(args.project), fetch=not args.no_fetch, apply_ff=not args.check_only)
+    state = project_git_state(Path(args.project), fetch=not args.no_fetch,
+                              apply_ff=not args.check_only and not args.no_fetch
+                              and memory_sync["status"] != "blocking")
     findings = environment_findings(root, entry)
     checkpoint = latest_checkpoint(root, entry["id"])
     portability = project_portability(state, findings)
@@ -757,6 +776,10 @@ def cmd_start(args: argparse.Namespace, root: Path) -> int:
     emit(report, args.json)
     blocked = memory_sync["status"] == "blocking" or any(i["level"] == "BLOCKING" for i in findings)
     if state["ahead"] and state["behind"]:
+        blocked = True
+    if state["fetch"]["attempted"] and state["fetch"]["ok"] is not True:
+        blocked = True
+    if state["fast_forward"]["attempted"] and state["fast_forward"]["ok"] is not True:
         blocked = True
     return 2 if blocked else 0
 

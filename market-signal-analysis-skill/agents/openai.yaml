@@ -1,4 +1,4 @@
 interface:
   display_name: "Market Signal Analysis"
-  short_description: "Causal market regimes, trends, flows, cycles, and risk."
-  default_prompt: "Use $market-signal-analysis to analyze this market question with current data, the minimum sufficient modules, causal evidence, calibrated probabilities, scenarios, and explicit invalidation; add behavior-mode selection only when requested and supported by priors."
+  short_description: "Causal market signals, verified flows, trends and stress."
+  default_prompt: "Use $market-signal-analysis to answer this market question with point-in-time evidence, only relevant modules, and explicit invalidation. Expand to scenario or behavior-mode comparisons only when requested and supported by data."

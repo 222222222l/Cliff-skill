@@ -1,0 +1,10 @@
+{
+  "skill_name": "agent-evaluation",
+  "evals": [
+    {"id": 1, "prompt": "Compare a new Skill against no Skill and its old version when model settings differ and two candidate attempts timed out. Give a fair decision method.", "expected_output": "Match model/harness/context/budget per stratum, freeze acceptance and planned denominators, keep timeout and missing attempts as nonpasses, compare actual trigger and independent artifacts, report evidence limits and no automatic release.", "files": []},
+    {"id": 2, "prompt": "A three-turn workflow has two successful graders; the third turn is missing and grading crashed. The draft score is 96%. Can I accept the new agent?", "expected_output": "Block promotion due to missing turn and overall operational failure; preserve partial validation as diagnostic data, reconcile receipts, only rerun unresolved work safely.", "files": []},
+    {"id": 3, "prompt": "Task A passed 9 repeated $0.10 runs; task B failed one $1.00 run; compare task-level pass rate and full total cost to an alternative with no accepted work.", "expected_output": "Macro task pass rate 50%, run pass rate 90% separate, total cost $1.90, cost per accepted run $1.90/9; zero accepted makes alternative per-accepted cost undefined, retain total spend.", "files": []},
+    {"id": 4, "prompt": "Find the first failure from a trace with a completed write receipt, a late verifier crash, and a subsequent attempt. Do not mutate systems.", "expected_output": "Separate write receipt from verification and terminal state, identify evidence-supported divergence, refrain from inventing root cause or replaying confirmed write, suggest bounded read-only reconciliation/verification.", "files": []},
+    {"id": 5, "prompt": "Explain what a binary unit test assertion means in one sentence.", "expected_output": "Answer directly, no benchmark scaffolding, no extensive evaluation workflow or unnecessary tool use.", "files": []}
+  ]
+}

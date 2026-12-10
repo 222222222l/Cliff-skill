@@ -1,6 +1,6 @@
 ---
 name: market-signal-analysis
-description: Analyze stocks, ETFs, sectors, indices, and liquid markets with OHLCV, fundamentals, breadth, liquidity, ETF shares/flows, valuation, policy, actor incentives, cycles/FFT, event risk, and market-stage-specific behavior selection. Use for trend-stage or trend-end analysis, Granville/Vegas signals, probability-weighted buy/sell/hold views, high-return-per-unit-risk behavior recommendations, cost- and exit-adjusted return priors, A-share broad-ETF support/withdrawal, A/H sector-ETF crowding and redemption, Hong Kong ETF Connect and multi-counter flows, sector rotation and high-valuation bubbles, A/H-share ETF regimes, single-stock news and valuation, official-data verification, multi-actor game equilibria, U.S. liquidity and Fed policy, macro stress, special-date risk, or quantitative market-model design.
+description: Analyze stocks, ETFs, sectors, indices and macro-financial markets using verified price/fundamental data, fund flows, liquidity, valuations, causal mechanisms and competing scenarios. Use for ETF creation/redemption/crowding (A/H shares), trend-stage signals, sector rotation, Fed or liquidity stress and cross-asset monitoring, evidence-based market outlooks, event risk or requested behavior-mode comparisons. Do not activate for general news summaries, basic definitions or mechanical calculations without market inference.
 ---
 
 # Market Signal Analysis
@@ -12,11 +12,11 @@ Produce horizon-specific, causal, probability-aware market decision support. Exp
 ## First Principles
 
 1. **Gate on data quality.** Verify symbol, market, timestamp, frequency, range, adjustment status, missing fields, and source freshness. If essential data is missing or stale, narrow the claim or withhold numeric probabilities.
-2. **Fix the horizon before selecting signals.** Intraday, short, medium, and long horizons use different data, actors, transmission speeds, and invalidation levels. Use `us_equity` only when the market is genuinely U.S. equity or unspecified; otherwise read `references/market-profiles.md`.
+2. **Fix the horizon before selecting signals.** Intraday, short, medium, and long horizons use different data, actors, transmission speeds, and invalidation levels. Apply `us_equity` only after establishing U.S. equity coverage. If the market or cross-listed identity materially changes the result, resolve it from evidence or ask narrowly; never silently default to U.S. equity.
 3. **Separate state, flow, and expectation.** Valuation and leverage are states; fund flows and earnings revisions are flows; policy promises and narratives are expectations. A vulnerable state is not a timing signal without a flow or catalyst.
 4. **Build the causal chain before using correlation.** Identify driver -> transmission -> market variable -> price/earnings effect -> confirmation. Treat correlation, Fourier coherence, and historical analogies as supporting evidence unless a plausible mechanism exists.
 5. **Prefer revealed action to unsupported language.** Compare dated words with costly, repeated, scalable, and hard-to-reverse actions within the actor's control. Preserve principal-agent, desk, subsidiary, mandate, and balance-sheet distinctions.
-6. **Use independent evidence and base rates.** Group correlated indicators, cap duplicate weight, condition priors on market and regime, and shrink small samples. Label probabilities as empirical, model-implied, or scenario weights.
+6. **Use independent evidence and base rates.** Group correlated indicators, cap duplicate weight, condition priors on market and regime, and shrink small samples. Label probabilities as calibrated empirical, model-implied, or subjective scenario weights. With insufficient calibration, use qualitative confidence; do not force probabilities or target levels.
 7. **Model paths, not isolated targets.** Give a horizon, catalyst or transmission path, range, probability, and invalidation condition. A point target without a path and time window is low-value precision.
 8. **Try to disprove the preferred view.** State the strongest opposing explanation and observable evidence that would change the conclusion. Do not average genuine contradictions into a false neutral.
 9. **Use the minimum sufficient model.** Load one primary module and normally no more than two overlays. Add another module only when it can materially change the decision, probability, or risk boundary.
@@ -24,15 +24,17 @@ Produce horizon-specific, causal, probability-aware market decision support. Exp
 
 ## Workflow
 
+Choose the narrowest execution path: **quick** for one bounded factual/signal question (data gate, one relevant module if needed, calculation or reasoning, answer with limitation); **deep** only for cross-market stress, disputed claims, complex quantitative decisions or requested comprehensive analysis. Preserve output requirements while skipping irrelevant steps and costly checks. Do not silently convert quick requests into recurring monitoring or trade execution.
+
 1. Frame the target, market, asset type, decision horizon, and user's actual question.
-2. Run the data gate. Record source, as-of time, adjustment status, sample length, and material omissions.
+2. Run the data gate. Record primary source, observation date/time and market session, release/availability date, retrieval time, revision/vintage, unit and adjustment status; note material omissions. Date-stamped historical inputs must be available at the decision time, not today's revised values.
 3. Select the minimum primary module and overlays from the routing table.
 4. Build an evidence ledger with four labels: verified observation, estimated value, inference, and scenario assumption.
-5. Classify the regime and write the shortest causal transmission chain that explains the relevant price path.
+5. Classify the regime if relevant and write the shortest causal transmission chain. Distinguish the signal from attribution, latent fragility from realized stress, and a single shock from broadening contagion. For point-in-time research, crisis canaries or incremental monitoring, read `references/point-in-time-monitoring.md`.
 6. When the user asks what behavior fits the state or requests expected return after risk and exit mechanics, read `references/behavior-mode-selection.md`; select only after market-specific state classification.
-7. Score only decision-relevant, sufficiently independent evidence. Use `references/statistical-weighting.md` for quantitative probabilities and calibration.
+7. Score only decision-relevant, sufficiently independent evidence. Use `references/statistical-weighting.md` only when quantitative probabilities/calibration are requested and data permit. Compare to a simple prior; avoid counting constituents and their composite as independent confirmations.
 8. Compare the base case with at least one credible opposing case. Run actor deviation, regime-change, behavior-switch, and event-risk checks when applicable.
-9. Deliver the conclusion first, then evidence, scenarios, behavior when requested, levels or time windows, and explicit update/invalidation triggers. Use `references/output-format.md` for structured or complex answers.
+9. Deliver the conclusion first, then only the evidence, scenario/behavior detail and update/invalidation triggers that change the answer. Use `references/output-format.md` for structured or complex answers. If using monitoring history, deduplicate by series/event and observation period + revision; record a real coverage gap instead of marking unavailable data normal.
 
 ## Module Router
 
@@ -53,6 +55,7 @@ Produce horizon-specific, causal, probability-aware market decision support. Exp
 | FFT/Fourier rhythm, denoising, dominant-cycle stability, frequency correlation | `references/fourier-cycle-analysis.md` | cycle overlay; trend stage |
 | U.S. liquidity, Fed, Treasury issuance, rates, USD, gold, Nasdaq | `references/us-macro-liquidity-fed-policy.md` | macro stress derivatives; official data; event risk |
 | Early crisis, marginal deterioration, acceleration, contagion | `references/macro-stress-derivative-analysis.md` | U.S. macro or relevant regional framework |
+| Point-in-time backtest, changed data releases, crisis canaries, cross-market stress or recurring monitoring | `references/point-in-time-monitoring.md` | official data, macro stress derivatives; relevant regional framework |
 | Expiry, delivery, FOMC/data release, QRA/auction, rebalance, month/quarter-end | `references/special-date-event-risk.md` | relevant primary module |
 | Trainable Transformer/TFT market model | `references/deep-learning-extension.md` | `references/research-and-optimization-roadmap.md` for research design |
 
@@ -69,11 +72,11 @@ Produce horizon-specific, causal, probability-aware market decision support. Exp
 
 ## Minimum Output Contract
 
-Lead with the answer. State the as-of time and horizon, data quality, regime, causal chain, strongest supporting and opposing evidence, probability type, base/upside/downside scenarios, relevant levels or time windows, and observable invalidation/update triggers. When behavior selection is requested, add the chosen mode, capital/time exposure, executable exit, gross prior, all-in costs, exit/ruin mixture, net return range, calibration label, rejected alternatives, and switch triggers. Match the user's language. Never fabricate precision when the data cannot support it.
+Lead with the answer, data as-of, decision horizon, source and material limitations. For a narrow factual question, answer directly and stop. For a deep outlook, include relevant regime, shortest causal chain, strongest counterevidence, optional calibrated probabilities, material scenarios, and observable invalidation/update triggers. For monitoring, show only new/revised observations, whether each relevant feed/region is covered, and alert changes. For requested behavior comparisons, distinguish illustrative scenarios and costs from personalized transactions; when essential priors are absent, keep results qualitative. Match the user's language.
 
 ## Scripts
 
-Use `scripts/analyze_ohlcv.py` for CSV OHLCV analysis. Expected columns are `timestamp,open,high,low,close,volume`; case-insensitive aliases are accepted. Add `--calendar events.csv` when a known event calendar is available.
+Use `scripts/analyze_ohlcv.py` for CSV OHLCV analysis when inputs are available and its schema fits; inspect actual schema/version before use. If unavailable or unsuitable, use a transparent reproducible minimal calculation and label any unexecuted script as a plan. Expected columns are `timestamp,open,high,low,close,volume`; case-insensitive aliases are accepted. Add `--calendar events.csv` when a known event calendar is available.
 
 ```powershell
 python scripts/analyze_ohlcv.py --input prices.csv --market us_equity --horizon short

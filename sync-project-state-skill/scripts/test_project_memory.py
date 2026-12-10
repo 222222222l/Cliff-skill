@@ -82,6 +82,46 @@ class ProjectMemoryTests(unittest.TestCase):
         self.assertTrue(state["dirty"])
         self.assertIn("dirty", state["fast_forward"]["detail"].lower())
 
+    def test_failed_fetch_refuses_stale_fast_forward_and_portability(self) -> None:
+        git(self.base, "clone", str(self.remote), str(self.other))
+        git(self.other, "config", "user.name", "Other User")
+        git(self.other, "config", "user.email", "other@example.invalid")
+        (self.other / "file.txt").write_text("remote change\n", encoding="utf-8")
+        git(self.other, "commit", "-am", "remote change")
+        git(self.other, "push")
+        git(self.project, "fetch", "origin")
+        before = git(self.project, "rev-parse", "HEAD")
+        git(self.project, "remote", "set-url", "origin", str(self.base / "missing.git"))
+        state = pm.project_git_state(self.project, fetch=True, apply_ff=True)
+        self.assertFalse(state["fetch"]["ok"])
+        self.assertFalse(state["fast_forward"]["attempted"])
+        self.assertEqual(before, state["commit"])
+        self.assertFalse(pm.project_portability(state, [])["portable"])
+
+    def test_portability_requires_fresh_fetch(self) -> None:
+        cached = pm.project_git_state(self.project, fetch=False)
+        fresh = pm.project_git_state(self.project, fetch=True)
+        self.assertFalse(pm.project_portability(cached, [])["portable"])
+        self.assertTrue(pm.project_portability(fresh, [])["portable"])
+
+    def test_checkpoint_push_does_not_include_unrelated_staged_changes(self) -> None:
+        git(self.memory, "init")
+        git(self.memory, "config", "user.name", "Test User")
+        git(self.memory, "config", "user.email", "test@example.invalid")
+        git(self.memory, "add", ".")
+        git(self.memory, "commit", "-m", "initial")
+        checkpoint = self.memory / "projects" / "checkpoint.json"
+        pm.atomic_json(checkpoint, {"summary": "new"})
+        other = self.memory / "unrelated.txt"
+        other.write_text("unrelated\n", encoding="utf-8")
+        git(self.memory, "add", "unrelated.txt")
+        before = git(self.memory, "rev-parse", "HEAD")
+        result = pm.commit_and_push_memory(self.memory, {"id":"example"}, checkpoint)
+        self.assertEqual(result["status"], "blocking")
+        self.assertEqual(git(self.memory, "rev-parse", "HEAD"), before)
+        self.assertEqual(git(self.memory, "diff", "--cached", "--name-only"), "unrelated.txt")
+        self.assertTrue(checkpoint.exists())
+
     def test_environment_reports_restorable_missing_skill(self) -> None:
         source = self.memory / "skills" / "demo"
         source.mkdir(parents=True)

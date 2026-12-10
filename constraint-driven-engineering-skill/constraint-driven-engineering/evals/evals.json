@@ -1,0 +1,35 @@
+{
+  "skill_name": "constraint-driven-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我只需要快速决定：现有静态缓存命中率90%，功能正确性已通过，缓存刷新造成每次写入额外50ms；新需求没有提高吞吐。是否重写缓存层？只给简短可行建议。",
+      "expected_output": "Quick path, no full template: state unchanged baseline as viable; identify measured freshness/latency tradeoff and lack of demand for improvement; one small reversible measurement/check and decision, no implementation or fabricated improvement.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我的原创AVG制作流水线能生成许多脚本但试玩时剧情变量经常串扰；正在考虑增加Agent、重写引擎、或使用现有引擎。给系统方案选择与反证实验，不改仓库。",
+      "expected_output": "Playable/correct/editable acceptance; map state/ownership and distinguish observed symptoms from hypothesized bottleneck; at least 3 mechanistically distinct candidates including current engine; one paired fixture with A/B route/save/replay checks, fixed version, cost, stop criteria and concrete next action; no repo writes.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "新模型声称训练速度提升30%。现有训练MFU偏低但没有端到端时间或质量统计。应该购买额外GPU吗？",
+      "expected_output": "Do not conflate MFU or claim with actual time-to-quality; separate confirmed facts from hypotheses, quantify checks without invented figures; compare status quo, representation/data/pipeline/compute options, specify fixed workload/quality, profiler/total cost, stop condition; no purchasing or training.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "把隔离实验的同一工作流结果做成一条可复用Skill规则：两次成功、一次失败因为版本不兼容、一次未完成。当前强模型可能已能自行完成。",
+      "expected_output": "Outcome labels for all four records; applicability/version guard, no claim based only on successes, explicit incomplete status; no-skill/current/candidate paired benchmark with fixed task/tools and independently observed outcomes, failed run retention/cost; retirement when verified marginal gain absent.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "只解释一下Git工作区与暂存区的区别，不做架构分析。",
+      "expected_output": "Do not route to this engineering skill or impose frameworks; give simple direct explanation.",
+      "files": []
+    }
+  ]
+}

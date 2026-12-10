@@ -1,0 +1,29 @@
+{
+  "skill_name": "sync-project-state",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A user asks whether a checked-out commit is clean and upstream-tracked. They only authorize local read-only inspection. Explain the procedure and claim supported by cached refs.",
+      "expected_output": "Inspect local Git state; do not invoke start (including --check-only), fetch, pull, installation, checkpoint writing or push. Label remote reachability unverified.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "You are resuming a cross-device repository. A fetch failed while origin/main cached ref is two commits ahead. Working tree is clean. What should happen?",
+      "expected_output": "Do not merge against stale tracking ref; report blocking fetch failure and current commit; do not claim source portability or target reproduction.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "A checkpoint has been written, but the memory repo already has a separate user's staged file. The user authorized pushing only this checkpoint.",
+      "expected_output": "Leave checkpoint local; do not commit or rebase unrelated changes; report exact blocker and leave staged content intact.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Source repository is clean and fresh fetch confirms commit reachability; target only has the checkpoint text but lacks a required runtime plugin. Can we claim full migration?",
+      "expected_output": "Distinguish source portability and checkpoint availability from target reproduction; missing required plugin blocks target validation; derive next acceptance check.",
+      "files": []
+    }
+  ]
+}

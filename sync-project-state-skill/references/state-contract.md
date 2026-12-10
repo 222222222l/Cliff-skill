@@ -30,7 +30,7 @@ Each entry may contain:
 - Portability verdict
 - Environment findings at checkpoint time
 
-A checkpoint is portable only when the working tree is clean, the current commit is reachable from the configured remote, and every blocking environment requirement is satisfied.
+A checkpoint is portable only when the working tree is clean, a successful current fetch confirms the commit is reachable from its configured upstream, and every blocking environment requirement is satisfied. A skipped or failed fetch makes remote reachability unverified; a cached tracking ref is not fresh evidence. Source portability does not imply latest-branch equality or actual target-device reproduction. Record the relevant revision and target acceptance check separately.
 
 ## Environment requirements
 
@@ -55,3 +55,9 @@ Only non-secret configuration is inventoried. Authentication is tested through t
 - Device inventories use one stable filename per device.
 - Project registration changes the central index and may require ordinary Git conflict resolution.
 - Never solve a rejected push by force-pushing.
+
+## References and evaluation
+
+- Git reference: https://git-scm.com/docs/git-status (machine-readable status), https://git-scm.com/docs/git-fetch and https://git-scm.com/docs/git-merge (fast-forward semantics), checked 2026-12-09.
+- SkillsBench: https://arxiv.org/abs/2602.12670 (2026); matched baseline and deterministic verification motivate testing actual project state, not the length of the prompt. This does not establish an effect for this synchronizer.
+- Behavior evaluation: compare original/current/no-Skill on read-only inspection, a failed remote fetch with a stale ref, unrelated staged changes and actual destination replay. Keep deterministic local Git tests separate from model-harness efficacy.

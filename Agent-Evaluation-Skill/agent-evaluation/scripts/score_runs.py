@@ -499,21 +499,18 @@ def human_key(record: Dict[str, Any]) -> Tuple[Optional[str], Optional[str]]:
 
 def merge_human_scores(records: List[Dict[str, Any]], human_records: List[Dict[str, Any]]) -> None:
     by_key: Dict[Tuple[Optional[str], Optional[str]], Dict[str, Any]] = {}
-    by_run: Dict[Optional[str], Dict[str, Any]] = {}
     for human in human_records:
         if not isinstance(human, dict):
             continue
         run_id = human.get("run_id")
         task_id = human.get("task_id")
-        if run_id:
-            by_run[run_id] = human
         if run_id or task_id:
             by_key[(run_id, task_id)] = human
 
     for record in records:
         match = by_key.get(human_key(record))
         if match is None and record.get("run_id"):
-            match = by_run.get(record.get("run_id"))
+            match = by_key.get((record["run_id"], None))
         if match is None:
             continue
         human = record.setdefault("human", {})
@@ -552,8 +549,19 @@ def summarize(scored: List[Dict[str, Any]], config: Dict[str, Any]) -> Dict[str,
                 key = f"{group}:{field}"
                 missing_counts[key] = missing_counts.get(key, 0) + 1
 
+    task_scores = {
+        task_id: mean_or_none([item["final_score"] for item in scored if str(item.get("task_id")) == task_id])
+        for task_id in task_ids
+    }
+    task_macro_mean = mean_or_none(list(task_scores.values()))
     return {
         "generated_at": utc_now_iso(),
+        # Preserve the legacy (run-weighted) fields for existing integrations.
+        "task_macro_mean_final_score": task_macro_mean,
+        "task_macro_mean_final_score_pct": pct(task_macro_mean),
+        "task_mean_final_scores": task_scores,
+        "unscored_task_count": sum(value is None for value in task_scores.values()),
+        "missing_task_id_count": sum(item.get("task_id") is None for item in scored),
         "run_count": len(scored),
         "task_count": len(task_ids),
         "mean_final_score": mean_or_none(final_scores),
@@ -575,7 +583,8 @@ def print_summary(summary: Dict[str, Any]) -> None:
     print("Agent evaluation summary")
     print(f"runs: {summary['run_count']}")
     print(f"tasks: {summary['task_count']}")
-    print(f"mean_final_score: {summary['mean_final_score_pct']}")
+    print(f"mean_final_score (legacy run-weighted): {summary['mean_final_score_pct']}")
+    print(f"task_macro_mean_final_score: {summary['task_macro_mean_final_score_pct']}")
     print(f"component_means_pct: {json.dumps(summary['component_means_pct'], sort_keys=True)}")
     print(f"fatal_failure_rate: {summary['fatal_failure_rate']}")
     if summary["missing_counts"]:
@@ -636,6 +645,10 @@ def self_test() -> None:
     scored = [score_record(record, config) for record in records]
     summary = summarize(scored, config)
     assert summary["run_count"] == 2
+    # Unequal repetitions must not bias the task-macro mean.
+    unequal = summarize([scored[0], scored[0], scored[1]], config)
+    assert unequal["task_macro_mean_final_score"] == mean_or_none([scored[0]["final_score"], scored[1]["final_score"]])
+    assert unequal["mean_final_score"] != unequal["task_macro_mean_final_score"]
     assert scored[0]["final_score"] and scored[0]["final_score"] > scored[1]["final_score"]
     print_summary(summary)
 

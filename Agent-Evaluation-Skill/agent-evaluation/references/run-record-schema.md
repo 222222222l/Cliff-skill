@@ -62,7 +62,7 @@ Use JSONL for repeated runs. Each line is one run record. A JSON file may contai
 }
 ```
 
-`scripts/score_runs.py --human-scores human_scores.jsonl` merges these records into matching run records.
+`scripts/score_runs.py --human-scores human_scores.jsonl` matches both `run_id` and `task_id`. A score with only a `run_id` supplies a run-wide default when no task-specific score exists. A task-specific score never supplies the default for a different task.
 
 ## Metric Naming Rules
 
@@ -80,4 +80,4 @@ Prefer stable names:
 - `checks.acceptance_passed`
 - `checks.no_critical_risk`
 
-If `metrics.total_tokens` is missing, the scoring script derives it from known token fields when possible.
+For new records store provider-defined `total_tokens` and separate token-kind fields with explicit accounting conventions; reasoning or cached tokens may be subsets of output or input totals. The legacy scorer may sum token fields when the total is absent, so avoid feeding it overlapping categories without a verified total. Report unknown totals as incomplete, not zero. Its original run-weighted mean remains available; new comparisons use `task_macro_mean_final_score` (each task contributes once) and report unlabeled/unscored tasks. For release-grade paired Skill comparisons follow [paired-skill-evaluation.md](paired-skill-evaluation.md).

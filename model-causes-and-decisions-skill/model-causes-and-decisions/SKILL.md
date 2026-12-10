@@ -60,6 +60,24 @@ final causal or action claim in this mode. Ask whether the user wants to proceed
 the recommendation. If another domain Skill owns the substantive request, let it
 answer within its own scope and keep this recommendation optional.
 
+## Match the procedure to the decision
+
+For an explicit small modeling question, use the minimum defensible path:
+classify the claim, state the estimand or decision threshold, state the data and
+counterfactual assumptions, give the result and one discriminator. Expand to the
+full workflow only when the task needs causal identification, high-stakes action,
+multiple competing mechanisms, or uncertainty that changes the decision. Do not
+turn a method-selection request into an unsolicited project.
+
+For a recurring monitoring task, maintain a dated evidence ledger rather than
+rerunning a full causal analysis on every publication. Record each new observation's
+event time, release time, vintage/revision, units, source and whether it supersedes
+an existing record. Rank leading indicators by the mechanism they discriminate and
+the specific action threshold they could change. A revised estimate is evidence
+about a prior period, not a new underlying real-world event; never substitute
+publication time for observation time. Compare to the prior hypothesis and identify
+the exact new evidence that changes (or does not change) the decision.
+
 ## Non-Negotiable Rules
 
 1. Start from the decision, not from an impressive method.
@@ -193,6 +211,19 @@ For every recommendation, state:
 When uncertainty is high, favor staged experiments and options that preserve future
 choices.
 
+## Switching threshold and robust decision
+
+For an action that could change if inputs are wrong, derive the switching value
+using the smallest explicit model. For example, if the incremental benefit in
+state 1 is \(B\), in state 0 is \(-L\), and a certain incremental cost is \(C\),
+the risk-neutral comparison is \(pB-(1-p)L-C\). If \(B+L>0\), the switching
+probability is \((L+C)/(B+L)\); check whether it falls in [0,1]. State the payoff
+assumptions, probability provenance, risk constraints and plausible sensitivity
+range. If the interval straddles the threshold, prefer a staged/reversible action
+or a discriminating measurement when its value exceeds its cost. Use a more
+appropriate utility or risk measure if losses are nonlinear or fatal. This threshold
+is a decision condition, not an estimated probability of the real event.
+
 ## Output Contract
 
 Lead with the decision-relevant conclusion, then provide:
@@ -206,7 +237,7 @@ Lead with the decision-relevant conclusion, then provide:
 6. **Challenge**: strongest rival explanation, failed gates, and falsification tests.
 7. **Action**: decision rule, exposure, update signals, invalidation, and next review.
 
-Match depth to the decision. A short qualitative analysis may need only one equation;
+Match depth to the decision. A short qualitative analysis may use only a decision threshold and a discriminator;
 a high-stakes causal claim requires the full identification and sensitivity record.
 
 ## Validation
