@@ -11,13 +11,14 @@ A collection of analysis and engineering methods for AI assistants: market/polic
 | [Market signals](market-signal-analysis-skill/README.en.md) | Data validation, flows/valuation, trends, action conditions |
 | [China policy](China-policy-analysis-skill/README.en.md) | Implementation constraints, funding/risk transmission, consistency, causal identification |
 | [Agent evaluation](Agent-Evaluation-Skill/README.en.md) | Telemetry, gates, human preferences, transparent aggregation |
+| [Organizational intelligence interviews (Chinese)](organizational-intelligence-engineering-skill/organizational-intelligence-interview/README.md) | Role-specific practice, one question at a time, with project evidence and feedback |
 | [AI performance](AI-infra-optimize-skill/README.en.md) | Training/inference critical paths, MFU definitions, minimal experiments |
 | [Constraint-driven engineering](constraint-driven-engineering-skill/README.en.md) | Outcomes, binding constraints, cross-domain transfer, falsifiable experiments, reusable systems |
 | [Intelligent organization survival strategy](intelligent-organization-survival-strategy-skill/README.en.md) | Versioned contracts, bounded offline/online evolution, independent evaluation |
 | [Project state](sync-project-state-skill/README.en.md) | Git checkpoints, environment differences, cross-device handoffs |
 | [Causes/decisions](model-causes-and-decisions-skill/README.en.md) | Counterfactuals, identification, rival hypotheses, decision rules |
 
-Each module has Chinese and English READMEs. Its `SKILL.md` defines behavior. Select modules by task rather than injecting the entire collection into every session.
+Each module’s `SKILL.md` defines behavior. Select modules by task rather than injecting the entire collection into every session.
 
 ## Provenance and versions
 

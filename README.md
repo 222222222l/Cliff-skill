@@ -11,13 +11,14 @@
 | [市场信号](market-signal-analysis-skill/README.md) | 数据核验、资金/估值、趋势和行动条件 |
 | [中国政策](China-policy-analysis-skill/README.md) | 执行约束、资金/风险传导、数据一致性和因果识别 |
 | [Agent评估](Agent-Evaluation-Skill/README.md) | 遥测、验收门槛、人工偏好与透明聚合 |
+| [智能组织岗位面试](organizational-intelligence-engineering-skill/organizational-intelligence-interview/README.md) | 按岗位逐题练习，使用项目证据复盘并记录下一步练习 |
 | [AI性能诊断](AI-infra-optimize-skill/README.md) | 训练/推理关键路径、MFU口径和最小验证 |
 | [约束驱动工程思维](constraint-driven-engineering-skill/README.md) | 业务目标、真实约束、跨行业机制迁移、反证实验与复用沉淀 |
 | [智能组织生存战略](intelligent-organization-survival-strategy-skill/README.md) | 版本化契约、双模式有界演化、独立评估 |
 | [项目同步](sync-project-state-skill/README.md) | Git项目检查点、环境差异和跨设备交接 |
 | [因果与决策](model-causes-and-decisions-skill/README.md) | 反事实、识别、竞争解释和决策规则 |
 
-每个模块均提供中英文README。实际行为以其 `SKILL.md` 为准；按任务需要选用，不应把整个集合无差别注入每个会话。
+实际行为以其 `SKILL.md` 为准；按任务需要选用，不应把整个集合无差别注入每个会话。
 
 ## 来源与版本
 
